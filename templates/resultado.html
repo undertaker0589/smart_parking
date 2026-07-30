@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Factura - Ticket de Servicio</title>
+    <link rel="stylesheet" href="/static/css/resultado.css">
+</head>
+<body>
+    <div class="ticket-container">
+        <!-- Encabezado de la Factura -->
+        <div class="ticket-header">
+            <h1 class="business-name">Smart Parking</h1>
+            <p class="business-info">Servicio de Estacionamiento</p>
+            <div class="separator"></div>
+        </div>
+
+        <!-- Número y Fecha de Factura -->
+        <div class="ticket-info">
+            <div class="info-row">
+                <span class="label">Ticket Nº:</span>
+                <span class="value">{{ ticket_id if ticket_id else '0001' }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Fecha:</span>
+                <span class="value">{{ hora_ingreso|datetimeformat }}</span>
+            </div>
+        </div>
+
+        <div class="separator"></div>
+
+        <!-- Detalle del Servicio -->
+        {% if detalle == 'Horas inválidas' %}
+            <div class="error-container">
+                <p class="error">⚠️ Entrada inválida</p>
+                <p>Por favor verifica las horas de ingreso y salida.</p>
+            </div>
+        {% else %}
+            <div class="service-details">
+                <table class="detail-table">
+                    <tr>
+                        <td class="label-column">Ingreso:</td>
+                        <td class="value-column">{{ hora_ingreso|datetimeformat }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-column">Salida:</td>
+                        <td class="value-column">{{ hora_salida|datetimeformat }}</td>
+                    </tr>
+                    <tr class="separator-row">
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td class="label-column">Tiempo real:</td>
+                        <td class="value-column">{{ tiempo_real }} horas</td>
+                    </tr>
+                    <tr>
+                        <td class="label-column">Horas cobradas:</td>
+                        <td class="value-column highlight">{{ horas_cobradas }}</td>
+                    </tr>
+                    <tr class="separator-row">
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td class="label-column">Observaciones:</td>
+                        <td class="value-column">{{ detalle }}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="separator-double"></div>
+
+            <!-- Monto Total -->
+            <div class="total-section">
+                <div class="total-row">
+                    <span class="total-label">TOTAL A PAGAR:</span>
+                    <span class="total-amount">${{ precio }}</span>
+                </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <!-- Footer y opciones -->
+            <div class="ticket-footer">
+                <p class="thank-you">¡Gracias por su visita!</p>
+                <p class="footer-note">Conserve este comprobante</p>
+            </div>
+        {% endif %}
+
+        <!-- Botones de Acción -->
+        <div class="action-buttons">
+            <button onclick="window.print()" class="btn btn-print">🖨️ Imprimir</button>
+            <a href="/filtrar_detalle" class="btn btn-back">← Volver</a>
+        </div>
+    </div>
+</body>
+</html>

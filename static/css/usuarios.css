@@ -1,0 +1,418 @@
+/* ====================================
+   MAIN CONTENT STYLES
+   ==================================== */
+main {
+    margin-top: 4.5rem;
+    padding: 2rem;
+    transition: padding-left 0.6s ease, margin-left 0.6s ease;
+    min-height: calc(100vh - 4.5rem);
+}
+
+main.menu-toggle {
+    padding-left: 16.75rem;
+    margin-left: 0;
+}
+
+/* Container with better spacing */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* ====================================
+   TABLE STYLES
+   ==================================== */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.3rem;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.table thead th {
+    padding: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.875rem;
+}
+
+.table tbody tr {
+    text-align: center;
+    border-bottom: 1px solid #e9ecef;
+    transition: background-color 0.3s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.table tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    font-size: 0.95rem;
+}
+
+/* Image styling */
+.img-user {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    border: 2px solid #667eea;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.img-user:hover {
+    transform: scale(1.1);
+}
+
+/* Button styling */
+.btn-sm {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8rem;
+}
+
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Plus button styling */
+.mx-auto {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.mx-auto:hover {
+    transform: scale(1.1);
+}
+
+/* Row and column utilities */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Form row - stack inputs vertically */
+.row.g-3 {
+    .row.g-3 {
+    display: flex;        /* asegúrate de que sea flex */
+    flex-direction: column;
+    gap: 1.5rem;          /* espacio entre hijos */
+    margin: 0;            /* elimina márgenes negativos de .row */
+}
+}
+
+.table-responsive {
+    border-radius: 8px;
+}
+
+/* ====================================
+   RESPONSIVE DESIGN
+   ==================================== */
+
+/* Tablets (768px and up) */
+@media (max-width: 768px) {
+    main {
+        padding: 1.5rem;
+    }
+
+    main.menu-toggle {
+        padding-left: 1.5rem;
+        margin-left: 0;
+    }
+
+    .table {
+        font-size: 0.85rem;
+    }
+
+    .table thead th {
+        padding: 0.75rem;
+        font-size: 0.75rem;
+    }
+
+    .table tbody td {
+        padding: 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .img-user {
+        width: 40px;
+        height: 40px;
+    }
+
+    .btn-sm {
+        padding: 0.3rem 0.5rem;
+        font-size: 0.7rem;
+    }
+
+    .mx-auto {
+        width: 45px;
+        height: 35px;
+    }
+
+    .col-md-11 {
+        flex: 0 0 100% !important;
+    }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+    main {
+        margin-top: 3.5rem;
+        padding: 1rem;
+    }
+
+    .container {
+        padding: 0 0.5rem;
+    }
+
+    .table {
+        font-size: 0.75rem;
+        margin-top: 1rem;
+    }
+
+    .table thead th {
+        padding: 0.5rem;
+        font-size: 0.65rem;
+    }
+
+    .table tbody td {
+        padding: 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .img-user {
+        width: 35px;
+        height: 35px;
+    }
+
+    .btn-sm {
+        padding: 0.25rem 0.35rem;
+        font-size: 0.6rem;
+        display: block;
+        margin: 0.2rem 0;
+    }
+
+    .mx-auto {
+        width: 40px;
+        height: 30px;
+    }
+
+    .row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    /* Stack buttons vertically on very small screens */
+    td:last-child {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .col-md-11 {
+        flex: 0 0 100% !important;
+    }
+}
+
+/* Extra small screens (under 360px) */
+@media (max-width: 360px) {
+    main {
+        padding: 0.75rem;
+    }
+
+    .table {
+        font-size: 0.7rem;
+    }
+
+    .table thead th,
+    .table tbody td {
+        padding: 0.3rem;
+    }
+
+    .btn-sm {
+        font-size: 0.55rem;
+        padding: 0.2rem 0.25rem;
+    }
+}
+
+/* Large screens (1200px and up) */
+@media (min-width: 1200px) {
+    main {
+        padding: 2.5rem;
+    }
+
+    .container {
+        max-width: 1200px;
+    }
+
+    .table {
+        font-size: 1rem;
+    }
+
+    .table thead th {
+        padding: 1.25rem;
+    }
+
+    .table tbody td {
+        padding: 1.25rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    main {
+        padding: 0;
+        margin: 0;
+    }
+
+    .table {
+        box-shadow: none;
+        border: 1px solid #dee2e6;
+    }
+}
+/* Form labels */
+.form-label {
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+/* Form controls */
+.form-control {
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-control:focus {
+    border-color: #667eea;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+/* Input group styling */
+.input-group {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    width: 100%;
+}
+
+.input-group .form-control {
+    position: relative;
+    flex: 1 1 auto;
+    width: 1%;
+    min-width: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.input-group .btn {
+    position: relative;
+    z-index: 2;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+/* Modal form specific styles */
+.modal-content {
+    border-radius: 0.5rem;
+    border: none;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #4682B4 100%);
+    color: white;
+    border-bottom: none;
+    border-radius: 0.5rem 0.5rem 0 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.modal-title {
+    font-weight: 600;
+    color: white;
+    text-align: center;
+    width: 100%;
+}
+
+.btn-close {
+    filter: invert(1);
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+}
+
+.modal-body {
+    margin-left: 5rem;
+}
+
+.modal-footer {
+    border-top: none;
+    padding: 1rem 2rem 2rem;
+}
+
+/* Image preview styling */
+#user-image-preview {
+    max-width: 140px;
+    max-height: 140px;
+    object-fit: cover;
+    border-radius: 0.375rem;
+}
+
+/* Responsive form adjustments */
+@media (max-width: 768px) {
+    .modal-body {
+        padding: 1.5rem;
+    }
+
+    .modal-footer {
+        padding: 1rem 1.5rem 1.5rem;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 0.9rem;
+    }
+
+    .form-label {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-body {
+        padding: 1rem;
+    }
+
+    .modal-footer {
+        padding: 0.75rem 1rem 1rem;
+    }
+
+    .row.g-3 {
+        --bs-gutter-x: 0.5rem;
+        --bs-gutter-y: 1rem;
+    }
+
+    .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}

@@ -1,0 +1,417 @@
+/* Estilos generales para vehiculos_admin */
+
+/* Variables CSS */
+:root {
+    --primary-color: #778899;
+    --secondary-color: #053D4E;
+    --text-color: #32363B;
+    --light-bg: #f8f9fa;
+    --border-color: #778899;
+}
+
+/* Contenedor principal */
+.container-fluid {
+    padding: 0 0.75rem;
+    width: 100%;
+}
+
+/* Búsqueda */
+.search-container {
+    margin-bottom: 1.5rem;
+    padding: 1rem 0;
+}
+
+#buscar-placa {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.3rem 1rem;
+    border-radius: 0.5rem;
+    background-color: whitesmoke;
+    border: 1px solid var(--border-color);
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#buscar-placa:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(5, 61, 78, 0.1);
+}
+
+#buscar-placa::placeholder {
+    color: var(--border-color);
+    font-style: italic;
+}
+
+/* Tabla responsiva */
+.table-responsive {
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.table {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+.table thead {
+    background-color: var(--light-bg);
+    border-bottom: 2px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.table th {
+    color: var(--secondary-color);
+    font-weight: 600;
+    padding: 0.75rem;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 0.75rem;
+    text-align: center;
+    border-color: #e9ecef;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: var(--light-bg);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(120, 136, 153, 0.03);
+}
+
+/* Responsive: Tabletas (≤991px) */
+@media (max-width: 991px) {
+    .container-fluid {
+        padding: 0 0.3rem;
+    }
+    .table th {
+        padding: 0.6rem;
+        font-size: 0.85rem;
+    }
+
+    .table td {
+        padding: 0.6rem;
+        font-size: 0.85rem;
+    }
+
+    #buscar-placa {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Responsive: Móviles (≤768px) */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding: 0 0.3rem;
+    }
+    .search-container {
+        margin-bottom: 0.75rem;
+        padding: 0.3rem 0;
+    }
+     #buscar-placa {
+        padding: 0.5rem 0.7rem;
+        font-size: 0.85rem;
+        margin-top: 5rem;
+    }
+    .table-responsive {
+        border-radius: 0.4rem;
+    }
+
+    .table {
+        font-size: 0.85rem;
+    }
+
+    .table th {
+        padding: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .table td {
+        padding: 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    /* Ocultar columnas no esenciales en móviles */
+    .table th:nth-child(6),
+    .table td:nth-child(6),
+    .table th:nth-child(7),
+    .table td:nth-child(7) {
+        display: none;
+    }
+}
+
+/* Responsive: Móviles pequeños (≤575px) */
+@media (max-width: 575px) {
+    .container-fluid {
+        padding: 0 0.3rem;
+    }
+
+    .search-container {
+        margin-bottom: 0.75rem;
+        padding: 0.3rem 0;
+    }
+
+    #buscar-placa {
+        padding: 0.5rem 0.7rem;
+        font-size: 0.85rem;
+        margin-top: 5rem;
+    }
+
+    .table-responsive {
+        border-radius: 0.3rem;
+    }
+
+    .table {
+        font-size: 0.75rem;
+    }
+
+    .table th {
+        padding: 0.4rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .table td {
+        padding: 0.4rem;
+        font-size: 0.7rem;
+        word-wrap: break-word;
+        max-width: 50px;
+    }
+
+    /* Ocultar más columnas en móviles muy pequeños */
+    .table th:nth-child(6),
+    .table td:nth-child(6),
+    .table th:nth-child(7),
+    .table td:nth-child(7),
+    .table th:nth-child(8),
+    .table td:nth-child(8) {
+        display: none;
+    }
+}
+
+/* Optimización para pantallas muy grandes (≥1200px) */
+@media (min-width: 1200px) {
+    .container-fluid {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .table th {
+        padding: 0.9rem;
+        font-size: 0.95rem;
+    }
+
+    .table td {
+        padding: 0.9rem;
+        font-size: 0.95rem;
+    }
+
+    #buscar-placa {
+        max-width: 400px;
+    }
+}
+
+/* Estilos de accesibilidad y usabilidad */
+.table-bordered {
+    border: 1px solid var(--border-color);
+}
+
+.table-bordered th,
+.table-bordered td {
+    border-color: #dee2e6;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(5, 61, 78, 0.05) !important;
+}
+
+/* Animación suave para transiciones */
+* {
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Scroll personalizado para navegadores Firefox */
+@supports (scrollbar-width: thin) {
+    .table-responsive {
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-color) transparent;
+    }
+}
+
+/* Scroll personalizado para navegadores Chrome/Safari */
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* Mejora de legibilidad para texto */
+tbody td {
+    font-size: 0.9rem;
+}
+
+/* Estado de carga (opcional para futuras mejoras) */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+.search-container {
+    position: relative;
+    top: 0.2rem;
+}
+
+/* ========== PAGINACIÓN SIMPLIFICADA ========== */
+.pagination-simple {
+    margin: 1.25rem 0 1.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.pagination-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    background: linear-gradient(135deg, #f8fbfd 0%, #eef4f6 100%);
+    padding: 0.95rem 1.4rem;
+    border: 1px solid rgba(5, 61, 78, 0.12);
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(5, 61, 78, 0.08);
+}
+
+.page-info {
+    font-size: 0.95rem;
+    color: var(--text-color);
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 0 0.35rem;
+}
+
+.page-info strong {
+    color: var(--secondary-color);
+    font-weight: 800;
+}
+
+.btn-pagination {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.15rem;
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #0c637d 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1;
+    border: 1px solid transparent;
+    box-shadow: 0 6px 14px rgba(5, 61, 78, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-pagination:hover {
+    background: linear-gradient(135deg, #042a3a 0%, #0d5168 100%);
+    box-shadow: 0 10px 18px rgba(5, 61, 78, 0.22);
+    transform: translateY(-2px);
+}
+
+.btn-pagination:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(5, 61, 78, 0.15);
+}
+
+.btn-pagination.disabled {
+    background: linear-gradient(135deg, #e2e6ea 0%, #d5d9dd 100%);
+    color: #6b7280;
+    cursor: not-allowed;
+    opacity: 0.9;
+    box-shadow: none;
+    border-color: #d5d9dd;
+}
+
+.btn-pagination.disabled:hover {
+    background: linear-gradient(135deg, #e2e6ea 0%, #d5d9dd 100%);
+    box-shadow: none;
+    transform: none;
+}
+
+/* Responsive para tablets */
+@media (max-width: 768px) {
+    .pagination-container {
+        gap: 1rem;
+        padding: 0.8rem 1.2rem;
+        flex-wrap: wrap;
+    }
+    
+    .btn-pagination {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .page-info {
+        font-size: 0.85rem;
+        order: 3;
+        flex-basis: 100%;
+        text-align: center;
+    }
+}
+
+/* Responsive para móviles */
+@media (max-width: 575px) {
+    .pagination-simple {
+        margin-top: 1.25rem;
+        margin-bottom: 0.9rem;
+    }
+    
+    .pagination-container {
+        gap: 0.6rem;
+        padding: 0.75rem 0.9rem;
+        flex-wrap: wrap;
+        border-radius: 1rem;
+    }
+    
+    .btn-pagination {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+        flex: 1;
+        min-width: 100px;
+    }
+    
+    .page-info {
+        font-size: 0.8rem;
+        order: 3;
+        flex-basis: 100%;
+        text-align: center;
+        margin-top: 0.35rem;
+    }
+}

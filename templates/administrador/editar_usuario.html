@@ -1,0 +1,58 @@
+{% include 'administrador/index_administrador.html' %}
+<link rel="stylesheet" href="/static/css/editar_usuarios.css">
+<main id="main" class="d-flex align-items-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-100 col-md-8 col-lg-6 col-xl-5">
+                <div class="card">
+                    <div class="card-header bg-primary">
+                        <h4>Editar Usuario</h4>
+                    </div>
+                    <div class="card-body">
+                        <form action="/actualizar_usuario/{{ usuario[0][0] }}" method="post" enctype="multipart/form-data">
+                             <div class="mb-3" style="text-align: center;">
+                                 <img src="/static/fotos_usuarios/{{ usuario[0][5] }}" alt="preview" id="img" class="img-thumbnail" style="width: 200px; height: 200px;">
+                                 <input type="file" id="fotografia" name="fotografia" style="display: none;">
+                                 <label for="fotografia" class="d-flex justify-content-center"><h4>CAMBIAR</h4></label> 
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="nombre" class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" id="nombre" name="nombre" value="{{ usuario[0][1] }}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="apellido" class="form-label">Apellido</label>
+                                    <input type="text" class="form-control" id="apellido" name="apellido" value="{{ usuario[0][2] }}" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="username" class="form-label">Username</label>
+                                    <input type="text" class="form-control" id="username" name="username" value="{{ usuario[0][3] }}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="password" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="password" name="password" value="{{ usuario[0][4] }}" required>
+                                    <input type="checkbox" id="show_password" onclick="togglePasswordVisibility()"> Mostrar Contraseña
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_rol" class="form-label">Rol</label>
+                                    <select class="form-select" id="id_rol" name="id_rol" required>
+                                        <option value="1" {% if usuario[0][6] == 1 %}selected{% endif %}>Admin</option>
+                                        <option value="2" {% if usuario[0][6] == 2 %}selected{% endif %}>User</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3 d-flex align-items-end">
+                                    <button type="submit" class="btn btn-primary w-100">Actualizar Usuario</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script src="/static/js/editar_usuario.js"></script>

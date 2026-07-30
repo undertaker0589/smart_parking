@@ -1,0 +1,66 @@
+/* Main Content Styles - mobile-first */
+main {
+    margin-top: 1.9rem;
+    padding: 1.5rem;
+    margin-left: 0;
+    transition: padding-left 0.6s ease;
+}
+/* Global Styles body */
+body {
+    min-height: 100dvh;
+    display: block;
+    padding: 0;
+    margin: 0;
+    background-color: #D3D3D3;
+}
+.container {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+        "box-1"
+        "box-2"
+        "box-3"
+        "box-4";
+    width: 70%;
+}
+@media (min-width: 992px) {
+    main {
+        padding: 1rem;
+    }
+    
+    .container {
+        grid-template-columns: 1fr 2fr 1.5fr;
+        grid-template-rows: auto auto;
+        gap: 10rem;
+        grid-template-areas: 
+            "box-2 box-2 box-2"
+            "box-4 box-1 box-3";
+    }
+}
+.disponibles {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.ocupados {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.separar {
+    padding: 3px 0;
+}
+.title {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #D3D3D3;
+}
+/* estilo para encajar el grafico dentro de la caja y no morir en el intento / 
+html: <div class="card-cuerpo" style="max-height: 100%; max-width: 100%; dashboard de usuarios "> */
+#myChart {
+    max-width: 130%;
+    max-height: 100%;
+}
+h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+}

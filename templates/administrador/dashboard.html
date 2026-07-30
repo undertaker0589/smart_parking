@@ -1,0 +1,52 @@
+{% include "administrador/index_administrador.html" %}
+<link rel="stylesheet" href="/static/css/dashboard_admin.css">
+<main id="main" class="d-flex">
+<!--caja donde se muestra la comparativa de ventas por usuario-->
+<div class="container">
+
+<!--caja donde se muestra el grafico de las ventas mensuales-->
+<div class="card" style="grid-area: box-2;">
+  <div class="card-header bg-primary text-white">
+     <h6 class="text-center">vehiculos ingresados por mes</h6>
+  </div>
+   <div class="card-body">
+     <canvas id="myChart"></canvas>
+     </div>
+    </div>
+
+<!--caja donde se muestra el grafico de las ventas anuales-->
+<div class="card" style="grid-area: box-3;">
+  <div class="card-header bg-primary text-white">
+     <h6 class="text-center">ventas mensuales</h6>
+  </div>
+  <img style="width: 35px;" src="/static/img/business-color_chart_icon-icons.com_53462.ico" alt="">
+   <div class="card-body">
+     <canvas id="myChart2"></canvas>
+   </div>
+   <img style="width: 75px;" src="/static/img/5_icon-icons.com_68890.ico" alt="">
+</div>
+
+<!--caja donde se muestra el grafico de las ventas por usuario-->
+<div class="card" style="grid-area: box-4;">
+  <div class="card-header bg-primary text-white">
+     <h6 class="text-center">estado parqueadero</h6>
+  </div>
+   <div class="box-body">
+       <p>disponibles: <span style="color: green;" class="disponibles">{{ disponibles }}</span></p>
+       <p>ocupados: <span style="color: red;" class="ocupados">{{ ocupados }}</span></p>
+       <img style="width: 80px;" src="/static/img/estadistica.png" alt="" class="imagen">
+   </div>
+</div>
+
+<!--caja donde se muestra el grafico de las ventas por usuario-->
+<div class="card" style="grid-area: box-1;">
+  <div class="card-header bg-primary text-white">
+     <h6 class="text-center">ventas mensuales</h6>
+  </div>
+   <div class="card-body">
+     <canvas id="myChart2"></canvas>
+   </div>
+</div>
+ </div>
+</main>
+<script src="/static/js/dashboard_admin.js"></script>

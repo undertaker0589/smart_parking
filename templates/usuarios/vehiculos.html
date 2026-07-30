@@ -1,0 +1,44 @@
+{% include "usuarios/index_usuarios.html" %}
+<link rel="stylesheet" href="/static/css/vehiculos.css">
+<link rel="stylesheet" href="/static/css/index_usuarios.css">
+<main id="main">
+  <div class="container-fluid">
+     <div class="row">
+        <div class="col-12">
+          <input id="buscar-placa" type="text" placeholder="Buscar por placa" class="search-container">
+          <div class="table-responsive">
+            <table class="table table-striped table-hover table-bordered">
+              <thead class="table table-secondary">
+                      <tr>
+                        <th>ID</th>
+                        <th>PLACA</th>
+                        <th>INGRESO</th>
+                        <th>SALIDA</th>
+                        <th>PRECIO</th>
+                        <th>TOTAL HORAS</th>
+                        <th>DETALLE</th>
+                        <th>ACCIONES</th>
+                      </tr>
+                </thead>
+                  <tbody id="vehiculos-tbody">
+                      {% for dato in datos %}
+                      <tr>
+                        <td>{{dato[0]}}</td>
+                        <td>{{dato[1]}}</td>
+                        <td>{{dato[2]|datetimeformat}}</td>
+                        <td>{{dato[3]|datetimeformat}}</td>
+                        <td>{{dato[4]}}</td>
+                        <td>{{dato[5]}}</td>
+                        <td>{{dato[6]}}</td>
+                        <td>
+                            <a class="btn btn-outline-success btn-sm" href="/editar/{{dato[0]}}">SALIDA</a>
+                        </td>
+                      </tr>
+                      {% endfor %}
+                  </tbody>
+              </table>
+          </div>
+      </div>
+  </div>
+</main>
+<script src="/static/js/buscar_placa_usuarios.js"></script>

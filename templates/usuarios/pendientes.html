@@ -1,0 +1,98 @@
+<!--ruta de vehiculos usuarios-->
+<li class="icon">
+    <a href="/vehiculos">
+        <img style="width: 30px;" src="/static/img/coche.png" alt="icon-home">
+        <span>Vehiculos</span>
+    </a>
+</li>
+
+<!-- paginación -->
+ <!-- Paginación Simple -->
+<div class="pagination-simple">
+    <div class="pagination-container">
+        {% if page > 1 %}
+        <a href="?page={{ page-1 }}" class="btn-pagination btn-prev">← Anterior</a>
+        {% else %}
+        <span class="btn-pagination btn-prev disabled">← Anterior</span>
+        {% endif %}
+        
+        <span class="page-info">Página <strong>{{ page }}</strong> de <strong>{{ total_pages }}</strong></span>
+        
+        {% if page < total_pages %}
+        <a href="?page={{ page+1 }}" class="btn-pagination btn-next">Siguiente →</a>
+        {% else %}
+        <span class="btn-pagination btn-next disabled">Siguiente →</span>
+        {% endif %}
+    </div>
+</div>
+
+<!-- cuerpo de dashboard usuarios-->
+ <main id="main" class="py-4">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-7 col-lg-6 ">
+        <div class="card">
+          <div class="card-header"><h4 class="text-center">Estado del Parqueo</h4></div>
+            <div class="card-body">
+                <p>Puestos disponibles: <span style="color: green;" class="disponibles">{{ disponibles }}</span></p>
+                <p>Puestos ocupados: <span style="color: red;" class="ocupados">{{ ocupados }}</span></p>
+            </div>
+          </div>
+        </div>
+<!-- formulario donde se agregara un registro de ingreo a un vehiculo en la app smart parking -->
+      <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+          <div class="card-header">
+            <h5 class="mb-0">Registrar ingreso</h5>
+          </div>
+          <div class="card-body">
+            <form action="/agree" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+              <div class="mb-3">
+                <label for="placa" class="form-label">Placa</label>
+                <input id="placa" type="text" name="placa" class="form-control" placeholder="Ingrese placa" required>
+              </div>
+              <div class="mb-3">
+                <label for="hora_ingreso" class="form-label">Hora de ingreso</label>
+                <input id="hora_ingreso" type="datetime-local" name="hora_ingreso" class="form-control" required>
+              </div>
+              <div class="d-flex justify-content-end">
+                <button type="submit" class="btn btn-success">Guardar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+<!--decoradores para protejer rutas-->
+# Decoradores para proteger rutas
+def login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'username' not in session:
+            return redirect(url_for('index'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'username' not in session:
+            return redirect(url_for('index'))
+        if session.get('id_rol') != 'ADMIN':
+            return redirect(url_for('index'))  # or a forbidden page
+        return f(*args, **kwargs)
+    return decorated_function
+
+def user_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'username' not in session:
+            return redirect(url_for('index'))
+        if session.get('id_rol') != 'USER':
+            return redirect(url_for('index'))
+        return f(*args, **kwargs)
+    return decorated_function

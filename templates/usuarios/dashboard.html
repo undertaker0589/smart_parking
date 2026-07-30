@@ -1,0 +1,65 @@
+{% include "usuarios/index_usuarios.html" %}
+<link rel="stylesheet" href="/static/css/dashboard_usuarios.css">
+<main id="main" class="d-flex">
+<!--caja donde se muestra la comparativa de ventas por usuario-->
+<div class="container">
+
+<!--caja donde se muestra el grafico de las ventas mensuales-->
+<div class="card" style="grid-area: box-2;">
+  <div class="card-header text-white" style="background-color: #20B2AA;">
+    <h3><span>Vehiculos Ingresados Por Mes</span></h3>
+  </div>
+   <div class="card-cuerpo" style="max-height: 100%; max-width: 100%;">
+      <canvas id="myChart"></canvas>
+     </div>
+    </div>
+
+<!--caja donde se muestra el grafico de las ventas anuales-->
+<div class="card" style="grid-area: box-3;">
+  <div class="card-header text-white" style="background-color: #D87093;">
+     <h6 class="text-center">ventas mensuales</h6>
+  </div>
+  <img style="width: 35px;" src="/static/img/business-color_chart_icon-icons.com_53462.ico" alt="">
+   <div class="card-body">
+   </div>
+   <img style="width: 75px;" src="/static/img/5_icon-icons.com_68890.ico" alt="">
+</div>
+
+<!--caja donde se muestra el grafico de las ventas por usuario-->
+<div class="card" style="grid-area: box-4;">
+  <div class="card-header text-white" style="background-color: #F08080;">
+     <h6 class="text-center">estado parqueadero</h6>
+  </div>
+   <div class="box-body">
+       <p class="separar">disponibles: <span style="color: green;" class="disponibles">{{ disponibles }}</span></p>
+       <p class="separar">ocupados: <span style="color: red;" class="ocupados">{{ ocupados }}</span></p>
+       <img style="width: 60px;" src="/static/img/estadistica.png" alt="" class="imagen">
+       <br><br>
+       <p class="title">Smart Parking</p>
+   </div>
+</div>
+
+<!--caja donde se muestra el grafico de las ventas por usuario-->
+<div class="card" style="grid-area: box-1;">
+  <div class="card-header text-white" style="background-color: #CD853F;">
+     <h6 class="text-center">Ingreso de vehículos</h6>
+  </div>
+   <div class="card-body">
+     <form action="/agree" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+          <div class="mb-3">
+            <label for="placa" class="form-label">Placa</label>
+            <input id="placa" type="text" name="placa" class="form-control" placeholder="Ingrese placa" required>
+          </div>
+          <div class="mb-3">
+            <label for="hora_ingreso" class="form-label">Hora de ingreso</label>
+            <input id="hora_ingreso" type="datetime-local" name="hora_ingreso" class="form-control" required>
+          </div>
+          <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-success">Guardar</button>
+          </div>
+      </form>
+   </div>
+</div>
+ </div>
+</main>
+<script src="/static/js/dashboard_admin.js"></script>

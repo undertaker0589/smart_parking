@@ -1,0 +1,28 @@
+{% include "usuarios/index_usuarios.html" %}
+<link rel="stylesheet" href="/static/css/login.css">
+<main id="main">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header text-center bg-secondary">PAGO</div>
+                    <div class="card-body">
+                        <form action="/calcular/{{dato[0][0]}}" method="post" enctype="multipart/form-data" onsubmit="validarHoras(event)">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" name="placa" value="{{dato[0][1]}}">
+                            <input type="datetime-local" class="form-control" id="hora_ingreso" name="hora_ingreso" value="{{dato[0][2]}}">
+                            <input type="datetime-local" class="form-control" id="hora_salida" name="hora_salida" value="{{dato[0][3]}}">
+                            <input type="hidden" class="form-control" name="precio" value="{{dato[0][4]}}">
+                            <input type="hidden" class="form-control" name="horas_cobradas" value="{{dato[0][5]}}">
+                            <input type="hidden" class="form-control" name="detalle" value="{{dato[0][6]}}">
+                            <div id="error_message" class="alert alert-danger" style="display:none; margin-top: 10px;"></div>
+                        </div>
+                        <button class="btn btn-outline-success btn-sm" type="submit">enviar</button>
+                    </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/js/precio_final.js"></script>
+</main>

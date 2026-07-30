@@ -1,0 +1,31 @@
+{% include "administrador/index_administrador.html" %}
+<link rel="stylesheet" href="/static/css/carnet_trabajadores.css">
+<main id="main" class="d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="container">
+        <div class="row d-flex justify-content-center">
+            <div class="card carnet-card">
+                <div class="card-header header-carnet text-center">
+                    <img src="/static/img/Logo moderno.png" alt="Logo" class="logo-carnet">
+                </div>
+                <div class="card-body body-carnet d-flex flex-column align-items-center">
+                    <div class="foto text-center">
+                        <img src="/static/fotos_usuarios/{{ usuario[0][5] }}" alt="Foto del Trabajador" class="img-thumbnail foto-carnet">
+                    </div>
+                    <div class="info-trabajador text-center">
+                        <h5 class="nombre-trabajador">{{ usuario[0][1] }} {{ usuario[0][2] }}</h5>
+                        <p class="username-trabajador">{{ usuario[0][3] }}</p>
+                        <div class="rol-badge">
+                            <span class="badge bg-{% if usuario[0][6] == 1 %}danger{% else %}primary{% endif %}">
+                                {% if usuario[0][6] == 1 %}Administrador{% else %}Usuario{% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    <hr class="w-75">
+                    <div class="footer-carnet text-center">
+                        <small class="text-muted">📍 Carrera 9 # 12-05 Cali, Valle</small><br>
+                        <small class="text-muted">📞 (323) 307 2246</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

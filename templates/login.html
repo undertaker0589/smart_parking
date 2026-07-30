@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <link rel="stylesheet" href="/static/css/login.css">
+    <title>Login</title>
+</head>
+<body>
+  <div class="container">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-center mb-4">
+          <img src="/static/img/Logo moderno.png" alt="Logo" class="login-logo mb-2">
+        </div>
+        <form action="/login" method="POST" class="px-1" enctype="multipart/form-data">
+          <div class="mb-2">
+            <label for="username" class="form-label visually-hidden">Usuario</label>
+            <input id="username" type="text" name="username" class="form-control form-control-lg" placeholder="Nombre de usuario" required autofocus>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label visually-hidden">Contraseña</label>
+            <input id="password" type="password" name="password" class="form-control form-control-lg" placeholder="Contraseña" required autocomplete="current-password">
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" value="" id="remember" name="remember">
+              <label class="form-check-label small text-muted" for="remember">Recuérdame</label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-success btn-sm">Iniciar sesión</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* Styles for edit user form */
+#main { min-height: calc(100vh - 70px); display: flex; align-items: center; }
+.card { width: 100%; max-width: 540px; margin: auto; }
+@media (max-width: 576px) {
+  .card { padding: 0.5rem; }
+}
+
+/* Optional tweaks */
+@media (max-width: 420px) {
+  #main { padding: 0.5rem; }
+}
+main {
+    margin-top: 4.5rem;
+    margin-left: 7.5rem;
+    padding: 2rem;
+    transition: padding-left 0.6s ease;
+}
+@media (max-width: 768px) {
+    main {
+        margin-left: 0;
+        padding: 1rem;
+    }
+}
+form label {
+    font-weight: bold;
+}
+form .form-control {
+    border-radius: 0.25rem;
+    border: 1px solid #ced4da;
+    padding: 0.5rem;
+}
+form .form-control:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+form button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+}
+label h4:hover{
+    line-height: 1.5;
+    color: #F08080;
+    cursor: pointer;
+}
+.card-header h4 {
+    color: white;
+    text-align: center;
+    font-weight: bold;
+}
+.card-body {
+    background-color: #F5F5F5;
+}
